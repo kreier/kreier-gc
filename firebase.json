@@ -13,6 +13,20 @@
           "functionId": "vmControl",
           "region": "us-central1"
         }
+      },
+      {
+        "source": "/status",
+        "function": {
+          "functionId": "vmControl",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/status/**",
+        "function": {
+          "functionId": "vmControl",
+          "region": "us-central1"
+        }
       }
     ]
   },

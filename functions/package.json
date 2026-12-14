@@ -1,5 +1,6 @@
 {
   "name": "kreier-gc-functions",
+  "version": "0.2.0",
   "description": "Cloud Functions for managing the kreier-gc e2-medium VM",
   "main": "index.js",
   "engines": {

@@ -10,7 +10,17 @@
   <div class="container">
     <header class="header">
       <div>
-        <h1>kreier-gc</h1>
+        <div class="title-row">
+          <h1>kreier-gc</h1>
+          <a
+            id="app-version"
+            class="version-badge"
+            href="https://github.com/kreier/kreier-gc/releases/tag/v0.2.0"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="View release on GitHub"
+          >v0.2.0</a>
+        </div>
         <p class="subtitle">GCP e2-medium VM &amp; <code>kreier/status</code> Host</p>
       </div>
       <div class="auth-controls">
@@ -71,13 +81,87 @@
           <button id="start-btn" class="btn btn-success" disabled>Start VM</button>
           <button id="stop-btn" class="btn btn-danger" disabled>Shut Down VM</button>
           <button id="refresh-btn" class="btn btn-secondary">Refresh</button>
+          <a
+            id="open-status-link"
+            class="btn btn-secondary btn-link hidden"
+            href="/status/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Open /status</a>
         </div>
+      </section>
+
+      <section id="history-card" class="card hidden">
+        <div class="card-header">
+          <div>
+            <h2>Run Activity</h2>
+            <p class="muted" id="runs-summary">Loading recent runs...</p>
+          </div>
+          <div class="heatmap-legend" aria-label="Heatmap intensity legend">
+            <span>Less</span>
+            <span class="heat-cell heat-0" title="0m"></span>
+            <span class="heat-cell heat-1" title="< 1h"></span>
+            <span class="heat-cell heat-2" title="1h – 4h"></span>
+            <span class="heat-cell heat-3" title="4h – 12h"></span>
+            <span class="heat-cell heat-4" title="12h+"></span>
+            <span>More</span>
+          </div>
+        </div>
+
+        <div class="heatmap-wrapper">
+          <div class="heatmap-days" aria-hidden="true">
+            <span>Mon</span>
+            <span></span>
+            <span>Wed</span>
+            <span></span>
+            <span>Fri</span>
+            <span></span>
+            <span>Sun</span>
+          </div>
+          <div class="heatmap-scroll">
+            <div id="heatmap-months" class="heatmap-months"></div>
+            <div id="heatmap-grid" class="heatmap-grid" role="grid" aria-label="VM runtime heatmap"></div>
+          </div>
+        </div>
+
+        <details id="runs-details" class="runs-details">
+          <summary class="runs-summary-toggle">
+            <span>Recent Runs <span id="runs-count-badge" class="count-pill">0</span></span>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </summary>
+
+          <div class="runs-table-wrap">
+            <table class="runs-table">
+              <thead>
+                <tr>
+                  <th>Start Time</th>
+                  <th>Stop Time</th>
+                  <th>Run Time</th>
+                  <th>Assigned IP</th>
+                </tr>
+              </thead>
+              <tbody id="runs-tbody">
+                <tr>
+                  <td colspan="4" class="muted">No runs recorded yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
       </section>
     </main>
 
     <footer class="footer">
-      <span>Hosted on Firebase Hosting (<code>kreier-gc.web.app</code>)</span>
-      <span>Container: <code>kreier/status</code></span>
+      <span>
+        Hosted on Firebase Hosting (<code>kreier-gc.web.app</code>) ·
+        <a
+          id="footer-version-link"
+          href="https://github.com/kreier/kreier-gc/releases"
+          target="_blank"
+          rel="noopener noreferrer"
+        >v0.2.0</a>
+      </span>
+      <span>Container: <a href="/status/" target="_blank" rel="noopener noreferrer"><code>kreier/status</code></a></span>
     </footer>
   </div>
 
