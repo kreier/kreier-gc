@@ -1,5 +1,8 @@
 # kreier-gc
 
+![GitHub License](https://img.shields.io/github/license/kreier/kreier-gc)
+![GitHub Release](https://img.shields.io/github/v/release/kreier/kreier-gc)
+
 Web dashboard and control plane for [kreier-gc.web.app](https://kreier-gc.web.app) and the GCP `e2-medium` VM hosting the `kreier/status` container.
 
 ## Architecture
